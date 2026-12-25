@@ -1,0 +1,12 @@
+Course Assignments/
+random-documentation/
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+storage/
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+data/assets/
