@@ -28,7 +28,6 @@ dependencies = [
 [project.optional-dependencies]
 anthropic = ["langchain-anthropic>=0.3"]
 watsonx = ["langchain-ibm>=0.3", "ibm-watsonx-ai>=1.0"]
-dev = ["pytest>=8.0", "pytest-asyncio>=0.24"]
 
 [project.scripts]
 connoisseur-import = "connoisseur.pipelines.import_data:main"
@@ -45,7 +44,3 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]

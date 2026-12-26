@@ -8,7 +8,7 @@ Derived from the Capstone project of my [IBM RAG and Agentic AI Certificate](htt
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install -e ".[dev,anthropic]"
+pip install -e ".[anthropic]"
 copy .env.example .env
 ```
 
