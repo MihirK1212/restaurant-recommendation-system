@@ -1,7 +1,7 @@
 from connoisseur.config import RESTAURANT_ITEM_ID_BASE
-from connoisseur.pipelines.normalize import (
-    restaurant_from_structured,
+from connoisseur.utils import (
     recipe_from_json,
+    restaurant_from_structured,
     split_culinary_map,
 )
 

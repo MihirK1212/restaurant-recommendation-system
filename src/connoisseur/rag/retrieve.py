@@ -4,15 +4,6 @@ from connoisseur.rag.index import VectorIndex
 from connoisseur.schemas.rag import RetrievedHit
 
 
-def _minmax(scores: list[float]) -> list[float]:
-    if not scores:
-        return []
-    lo, hi = min(scores), max(scores)
-    if hi - lo < 1e-9:
-        return [1.0] * len(scores)
-    return [(s - lo) / (hi - lo) for s in scores]
-
-
 def _rrf(ranks: list[int], k: int = 60) -> float:
     return sum(1.0 / (k + r) for r in ranks)
 

@@ -1,9 +1,4 @@
-from connoisseur.schemas.entities import (
-    ImageAsset,
-    Recipe,
-    Restaurant,
-    Review,
-)
+from connoisseur.schemas.entities import Recipe, Restaurant, Review
 from connoisseur.schemas.rag import RetrievedHit
 from connoisseur.schemas.recommendation import (
     RecommendationItem,
@@ -15,7 +10,6 @@ __all__ = [
     "Restaurant",
     "Recipe",
     "Review",
-    "ImageAsset",
     "RetrievedHit",
     "UserProfile",
     "RecommendationItem",

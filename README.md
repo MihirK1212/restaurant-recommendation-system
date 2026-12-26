@@ -9,44 +9,41 @@ Multimodal restaurant and recipe recommendation application with LangGraph recom
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e ".[dev,anthropic]"
 copy .env.example .env
 ```
 
-Set `OPENAI_API_KEY` in `.env` (default provider: OpenAI).
+Set `ANTHROPIC_API_KEY` in `.env` (default provider: Anthropic). Override with `LLM_PROVIDER` if needed.
 
-Optional extras: `pip install -e ".[anthropic]"` or `pip install -e ".[watsonx]"`.
+Other providers: set `LLM_PROVIDER=openai` or `watsonx` and the matching API keys. For Watsonx: `pip install -e ".[watsonx]"`.
 
 ## Data (`data/raw/`)
 
-Place files yourself (no automatic download):
+Place source files yourself (no automatic download). Only original inputs belong here:
 
 | File | Purpose |
 |------|---------|
-| `California-Culinary-Map.txt` | Raw restaurant paragraphs |
+| `California-Culinary-Map.txt` | Unstructured restaurant paragraphs |
 | `Recipes.json` | Recipe catalog (`id`, `name`, `cuisine`, …) |
 | `user-reviews.json` | Reviews (`reviewId`, `itemId`, `text`, …) |
 | `recipe_images/recipe{id}.png` | One image per recipe id |
 
-Optional:
-
-- `structured-restaurants.json` or `structured_restaurant_data.json` — skip LLM parsing for those rows
-- `augmented-user-review.json` — narrative reviews keyed by restaurant name
-
 Public dataset URLs are listed in course notebooks if you need sources.
+
+Parsed paragraphs, structured restaurants, and captions are never stored in `data/raw/`. They are written only to `data/processed/`.
 
 ## Pipelines
 
 ```bash
-connoisseur-import
-connoisseur-parse    # parse only restaurant IDs missing from processed JSON
+connoisseur-import   # recipes, reviews, and images from data/raw/ into processed JSON
+connoisseur-parse    # LLM-parse restaurants from raw California-Culinary-Map.txt
 connoisseur-caption  # caption only recipes without image_description
 connoisseur-reindex  # rebuild Chroma from all processed JSON
 ```
 
 Processed records are stored in `data/processed/restaurants.json`,
-`recipes.json`, and `reviews.json`. Import, parsing, and captioning skip
-entities whose IDs or generated fields already exist.
+`recipes.json`, and `reviews.json`. Import, parsing, and
+captioning skip entities whose IDs or generated fields already exist.
 
 Add one new entity to processed JSON and the index:
 
@@ -66,7 +63,32 @@ connoisseur-serve
 ```
 
 - **Recommend** — LangGraph workflow with real RAG retrieval
-- **Ask** — MCP tools + OpenAI tool calling (stdio MCP server)
+- **Ask** — MCP tools + LLM tool calling (stdio MCP server)
+
+### Sample prompts
+
+**Recommend** (paste into *Preferences / history* — one block of free text):
+
+```
+I usually gravitate toward Japanese and coastal seafood, not too formal. Last few wins:
+Sakura Garden in Little Tokyo and Mar de Cortez in Santa Monica. I want something new
+for a date night under $$$, maybe moody or intimate, and a home recipe that fits
+the same vibe (light, not heavy on dairy).
+```
+
+```
+Weeknight dinner for two in DTLA: I love smoke and bold flavors but need one
+vegetarian-friendly option. Budget around $$. Also suggest a recipe I could cook
+this weekend that matches an industrial steakhouse kind of mood without doing steak.
+```
+
+**Ask** (chat messages; the agent can call lookup, vibe search, reviews, recipes, semantic search):
+
+- `What’s the vibe and signature dish at The Gilded Artichoke?`
+- `Find restaurants that feel sun-drenched and casual.`
+- `Show me a review for Iron & Embers.`
+- `Search for spicy Sichuan or noodle dishes in the recipe catalog.`
+- `Get the recipe for Chicken Tikka Masala — ingredients and timing.`
 
 MCP server alone: `python -m connoisseur.mcp.server`
 

@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-import re
 from typing import Any
 
-from connoisseur.config import RESTAURANT_ITEM_ID_BASE
 from connoisseur.schemas.entities import Recipe, Restaurant, Review
 
 
@@ -35,7 +33,9 @@ def vibes_from_record(data: dict[str, Any]) -> list[str]:
     return []
 
 
-def restaurant_from_structured(data: dict[str, Any], item_id: int | None = None) -> Restaurant:
+def restaurant_from_structured(
+    data: dict[str, Any], item_id: int | None = None
+) -> Restaurant:
     iid = int(data.get("itemId") or data.get("item_id") or item_id or 0)
     location = str(
         data.get("location") or data.get("neighborhood") or ""
@@ -84,8 +84,6 @@ def recipe_from_json(data: dict[str, Any], image_path: str | None = None) -> Rec
 
 
 def review_from_json(data: dict[str, Any]) -> Review:
-    import ast
-
     captions = data.get("image_captions") or []
     if isinstance(captions, str):
         captions = []
@@ -99,13 +97,3 @@ def review_from_json(data: dict[str, Any]) -> Review:
         date=str(data.get("date", "")),
         image_captions=[str(c) for c in captions],
     )
-
-
-def assign_item_ids_from_map_order(paragraphs: list[str]) -> dict[str, int]:
-    name_re = re.compile(r"\*\*([^*]+)\*\*")
-    mapping: dict[str, int] = {}
-    for i, para in enumerate(paragraphs):
-        m = name_re.search(para)
-        if m:
-            mapping[m.group(1).strip()] = RESTAURANT_ITEM_ID_BASE + i
-    return mapping

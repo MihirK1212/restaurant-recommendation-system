@@ -35,6 +35,10 @@ def embed_texts(texts: list[str], batch_size: int = 64) -> np.ndarray:
     ).astype(np.float32)
 
 
+def _l2_normalize(feats: torch.Tensor) -> torch.Tensor:
+    return feats / feats.norm(dim=-1, keepdim=True)
+
+
 @torch.no_grad()
 def embed_images(paths: list[str | Path], batch_size: int = 16) -> np.ndarray:
     model, processor, device = clip_bundle()
@@ -43,8 +47,9 @@ def embed_images(paths: list[str | Path], batch_size: int = 16) -> np.ndarray:
         batch = paths[i : i + batch_size]
         imgs = [Image.open(p).convert("RGB") for p in batch]
         inputs = processor(images=imgs, return_tensors="pt").to(device)
-        feats = model.get_image_features(**inputs)
-        feats = feats / feats.norm(dim=-1, keepdim=True)
+        vision_outputs = model.vision_model(pixel_values=inputs["pixel_values"])
+        feats = model.visual_projection(vision_outputs.pooler_output)
+        feats = _l2_normalize(feats)
         vecs.append(feats.cpu().numpy().astype(np.float32))
     return np.vstack(vecs) if vecs else np.zeros((0, 512), dtype=np.float32)
 
@@ -53,6 +58,10 @@ def embed_images(paths: list[str | Path], batch_size: int = 16) -> np.ndarray:
 def embed_clip_text(queries: list[str]) -> np.ndarray:
     model, processor, device = clip_bundle()
     inputs = processor(text=queries, return_tensors="pt", padding=True).to(device)
-    feats = model.get_text_features(**inputs)
-    feats = feats / feats.norm(dim=-1, keepdim=True)
+    text_outputs = model.text_model(
+        input_ids=inputs["input_ids"],
+        attention_mask=inputs.get("attention_mask"),
+    )
+    feats = model.text_projection(text_outputs.pooler_output)
+    feats = _l2_normalize(feats)
     return feats.cpu().numpy().astype(np.float32)

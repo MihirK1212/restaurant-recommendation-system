@@ -1,1 +1,386 @@
-[]
+[
+  {
+    "item_id": 1000001,
+    "name": "The Gilded Artichoke",
+    "location": "Silver Lake",
+    "cuisine": "Farm-to-Table Californian",
+    "type": "upscale bistro",
+    "rating": 4.5,
+    "price_range": 4,
+    "signatures": [
+      "lavender-rubbed roasted chicken and heirloom tomato tarts"
+    ],
+    "vibes": [
+      "bohemian chic"
+    ],
+    "description": "The space feels like a high-end greenhouse with reclaimed wood and floor-to-ceiling windows.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000002,
+    "name": "Mar de Cortez",
+    "location": "Santa Monica",
+    "cuisine": "Baja-style seafood",
+    "type": "casual taqueria",
+    "rating": 4.2,
+    "price_range": 1,
+    "signatures": [
+      "beer-battered snapper tacos and zesty octopus ceviche"
+    ],
+    "vibes": [
+      "sun-drenched",
+      "casual"
+    ],
+    "description": "Captures the salt-air energy of the coast, a premier spot for open-air dining near the pier.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000003,
+    "name": "Iron & Embers",
+    "location": "Arts District, DTLA",
+    "cuisine": "American steakhouse",
+    "type": "fine dining",
+    "rating": 4.8,
+    "price_range": 4,
+    "signatures": [
+      "45-day dry-aged ribeye with bone marrow chimichurri"
+    ],
+    "vibes": [
+      "moody",
+      "industrial"
+    ],
+    "description": "A space that smells deeply of white oak smoke and masculine sophistication.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000004,
+    "name": "Sakura Garden",
+    "location": "Little Tokyo",
+    "cuisine": "Japanese Kaiseki-lite",
+    "type": "intimate restaurant",
+    "rating": 4.9,
+    "price_range": 3,
+    "signatures": [
+      "buttery bluefin tuna belly"
+    ],
+    "vibes": [
+      "zen",
+      "minimalist",
+      "intimate"
+    ],
+    "description": "A quiet escape focused on seasonal perfection, a top-tier destination for serious sushi aficionados.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000005,
+    "name": "Pasta & Prose",
+    "location": "West Hollywood",
+    "cuisine": "Modern Italian",
+    "type": "trattoria",
+    "rating": 4.3,
+    "price_range": 3,
+    "signatures": [
+      "theatrical table-side Cacio e Pepe tossed in a massive parmesan wheel"
+    ],
+    "vibes": [
+      "glamorous",
+      "lively"
+    ],
+    "description": "A see-and-be-seen hub where the energy is fueled by chilled prosecco.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000006,
+    "name": "The Golden Hummus",
+    "location": "Glendale",
+    "cuisine": "Modern Lebanese",
+    "type": "family eatery",
+    "rating": 4.6,
+    "price_range": 2,
+    "signatures": [
+      "signature hummus topped with spiced wagyu beef"
+    ],
+    "vibes": [
+      "warm",
+      "family-style"
+    ],
+    "description": "A bustling environment that makes every guest feel like part of a large, hungry family.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000007,
+    "name": "Velvet & Vine",
+    "location": "Pasadena",
+    "cuisine": "French-Mediterranean",
+    "type": "wine bar",
+    "rating": 4.1,
+    "price_range": 2,
+    "signatures": [
+      "duck confit sliders with curated small-batch European labels"
+    ],
+    "vibes": [
+      "romantic",
+      "sophisticated"
+    ],
+    "description": "A small-plates venue within a historic, exposed-brick setting providing a backdrop for evening dates.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000008,
+    "name": "The Neon Noodle Bar",
+    "location": "San Gabriel Valley",
+    "cuisine": "Sichuan street food",
+    "type": "fast-casual",
+    "rating": 4.4,
+    "price_range": 1,
+    "signatures": [
+      "numbing Dan Dan noodles and cumin lamb skewers"
+    ],
+    "vibes": [
+      "cyberpunk",
+      "funky"
+    ],
+    "description": "Attracts a younger crowd, all served under the glow of vibrant pink neon lights.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000009,
+    "name": "Sapphire Soul",
+    "location": "Inglewood",
+    "cuisine": "Southern soul food fusion",
+    "type": "restaurant",
+    "rating": 4.7,
+    "price_range": 2,
+    "signatures": [
+      "spicy hot-honey fried chicken and waffles"
+    ],
+    "vibes": [
+      "vibrant",
+      "soulful",
+      "welcoming"
+    ],
+    "description": "Balances tradition with modern LA flair, as soulful and welcoming as the room itself.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000010,
+    "name": "The Obsidian Room",
+    "location": "Downtown LA",
+    "cuisine": "Experimental Japanese",
+    "type": "omakase bar",
+    "rating": 4.9,
+    "price_range": 4,
+    "signatures": [
+      "dry-aged sashimi treated like a work of art"
+    ],
+    "vibes": [
+      "minimalist",
+      "dark-chic"
+    ],
+    "description": "A hushed, focused environment that feels worlds away from the city streets.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000011,
+    "name": "The Stone Hearth",
+    "location": "Topanga",
+    "cuisine": "New American",
+    "type": "eatery",
+    "rating": 4.6,
+    "price_range": 3,
+    "signatures": [
+      "foraged mushroom tart"
+    ],
+    "vibes": [
+      "mystical",
+      "woodland",
+      "serene"
+    ],
+    "description": "A serene dining experience where the sound of the wind in the trees is the only soundtrack.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000012,
+    "name": "The Copper Pot",
+    "location": "Pasadena",
+    "cuisine": "Modern Indian",
+    "type": "dining room",
+    "rating": 4.7,
+    "price_range": 2,
+    "signatures": [
+      "butter chicken pot pie and deconstructed samosas"
+    ],
+    "vibes": [
+      "warm",
+      "sophisticated"
+    ],
+    "description": "An elegant space defined by rich copper accents and soft amber lighting.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000013,
+    "name": "Noche de Luz",
+    "location": "Silver Lake",
+    "cuisine": "Spanish Tapas",
+    "type": "wine bar",
+    "rating": 4.5,
+    "price_range": 3,
+    "signatures": [
+      "crispy-bottomed paella with curated sherry list"
+    ],
+    "vibes": [
+      "sultry",
+      "dim-lit"
+    ],
+    "description": "Small plates with big impact, encouraging long, lingering evenings on a hidden back patio.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000014,
+    "name": "The Silk Road",
+    "location": "Glendale",
+    "cuisine": "Persian",
+    "type": "fine dining",
+    "rating": 4.8,
+    "price_range": 2,
+    "signatures": [
+      "saffron-infused Koobideh kabobs and herb-heavy stews"
+    ],
+    "vibes": [
+      "opulent",
+      "regal"
+    ],
+    "description": "A room adorned with intricate Persian carpets and crystal chandeliers.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000015,
+    "name": "Blue Bayou",
+    "location": "Long Beach",
+    "cuisine": "Cajun & Creole",
+    "type": "kitchen",
+    "rating": 4.6,
+    "price_range": 2,
+    "signatures": [
+      "dark rich gumbo and spicy crawfish etouffee"
+    ],
+    "vibes": [
+      "moody",
+      "soulful"
+    ],
+    "description": "Brings the flavors of New Orleans to the West Coast in a dim-lit room with live jazz.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000016,
+    "name": "Seoul Soul",
+    "location": "Koreatown",
+    "cuisine": "Korean BBQ",
+    "type": "hotspot",
+    "rating": 4.5,
+    "price_range": 4,
+    "signatures": [
+      "premium wagyu cuts"
+    ],
+    "vibes": [
+      "high-energy",
+      "industrial"
+    ],
+    "description": "Combines premium wagyu with a loud, rhythmic atmosphere perfect for starting a night out.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000017,
+    "name": "Common Thread",
+    "location": "Arts District, DTLA",
+    "cuisine": "New American",
+    "type": "tasting room",
+    "rating": 4.8,
+    "price_range": 1,
+    "signatures": [
+      "smoked koji-aged carrots"
+    ],
+    "vibes": [
+      "industrial",
+      "high-concept"
+    ],
+    "description": "A chef-driven weekly-changing menu in a converted sewing factory with raw concrete and steel.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000018,
+    "name": "Midnight in Milan",
+    "location": "Downtown LA",
+    "cuisine": "Northern Italian",
+    "type": "ristorante",
+    "rating": 4.6,
+    "price_range": 2,
+    "signatures": [
+      "elevated risotto and veal osso buco"
+    ],
+    "vibes": [
+      "sultry",
+      "fashionable",
+      "moody"
+    ],
+    "description": "A moody, high-ceilinged room in the Fashion District attracting a stylish, late-night crowd.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000019,
+    "name": "The French Laundry",
+    "location": "Yountville",
+    "cuisine": "French",
+    "type": "fine dining institution",
+    "rating": 5.0,
+    "price_range": 4,
+    "signatures": [
+      "nine-course prix-fixe menu where no ingredient is repeated"
+    ],
+    "vibes": [
+      "iconic",
+      "legendary",
+      "intimate"
+    ],
+    "description": "The crown jewel of Napa Valley, three-Michelin-starred with a surprisingly intimate farmhouse setting.",
+    "shortcomings": [],
+    "source_paragraph": null
+  },
+  {
+    "item_id": 1000020,
+    "name": "Chez Panisse",
+    "location": "Berkeley",
+    "cuisine": "Californian",
+    "type": "kitchen",
+    "rating": 4.8,
+    "price_range": 1,
+    "signatures": [
+      "simple, perfect seasonal ingredients"
+    ],
+    "vibes": [
+      "revolutionary",
+      "timeless"
+    ],
+    "description": "Alice Waters' landmark that birthed the farm-to-table movement, a warm copper-lit sanctuary.",
+    "shortcomings": [],
+    "source_paragraph": null
+  }
+]

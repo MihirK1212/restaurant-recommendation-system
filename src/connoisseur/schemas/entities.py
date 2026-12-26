@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import BaseModel, Field
 
 
@@ -59,10 +57,3 @@ class Review(BaseModel):
     @property
     def doc_id(self) -> str:
         return f"review_{self.review_id}"
-
-
-class ImageAsset(BaseModel):
-    id: str
-    entity_type: Literal["recipe"]
-    entity_id: int
-    path: str

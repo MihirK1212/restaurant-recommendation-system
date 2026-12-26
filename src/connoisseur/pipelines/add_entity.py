@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from connoisseur.parsing.extract import extract_restaurant_from_paragraph
-from connoisseur.pipelines.normalize import (
+from connoisseur.utils import (
     recipe_from_json,
     restaurant_from_structured,
     review_from_json,

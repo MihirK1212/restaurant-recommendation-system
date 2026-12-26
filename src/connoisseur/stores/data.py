@@ -2,14 +2,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import TypeVar
-
 from pydantic import BaseModel
 
 from connoisseur.config import PROCESSED_DIR, ensure_dirs
 from connoisseur.schemas.entities import Recipe, Restaurant, Review
-
-T = TypeVar("T", bound=BaseModel)
 
 
 class DataStore:
@@ -21,10 +17,9 @@ class DataStore:
         self.restaurants_path = self.directory / "restaurants.json"
         self.recipes_path = self.directory / "recipes.json"
         self.reviews_path = self.directory / "reviews.json"
-        self.culinary_map_path = self.directory / "culinary-map.json"
 
     @staticmethod
-    def _read(path: Path, model: type[T]) -> list[T]:
+    def _read(path: Path, model: type[BaseModel]) -> list[BaseModel]:
         if not path.is_file():
             return []
         with path.open(encoding="utf-8") as file:
@@ -141,20 +136,6 @@ class DataStore:
             self._write(self.recipes_path, records)
             return True
         return False
-
-    def save_culinary_map(self, paragraphs: list[str]) -> None:
-        records = [
-            {"item_id": 1_000_001 + index, "paragraph": paragraph}
-            for index, paragraph in enumerate(paragraphs)
-        ]
-        with self.culinary_map_path.open("w", encoding="utf-8") as file:
-            json.dump(records, file, indent=2, ensure_ascii=False)
-
-    def list_culinary_map(self) -> list[dict[str, object]]:
-        if not self.culinary_map_path.is_file():
-            return []
-        with self.culinary_map_path.open(encoding="utf-8") as file:
-            return json.load(file)
 
     def dump_stats(self) -> dict[str, int]:
         return {

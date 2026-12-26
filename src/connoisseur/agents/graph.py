@@ -38,12 +38,11 @@ def _llm_json(agent_key: str, user: str) -> dict[str, Any]:
 
 def node_profile(state: RecommendState) -> dict[str, Any]:
     user = f"""Analyze and return JSON UserProfile fields:
-favorite_cuisines, dietary_restrictions, dining_occasions, price_range,
-adventurousness_score, flavor_preferences, summary.
+            favorite_cuisines, dietary_restrictions, dining_occasions, price_range,
+            adventurousness_score, flavor_preferences, summary.
 
-User data:
-{state['user_input']}
-"""
+            User data:
+            {state['user_input']}"""
     data = _llm_json("user_profile_generator", user)
     profile = UserProfile.model_validate(data)
     return {"user_profile": profile.model_dump()}
@@ -70,41 +69,41 @@ def _hits_block(state: RecommendState) -> str:
 
 def node_trends(state: RecommendState) -> dict[str, Any]:
     user = f"""Profile: {json.dumps(state.get('user_profile', {}))}
-Candidates:
-{_hits_block(state)}
-Return JSON: {{"trends": [{{"name": str, "description": str}}]}}
-Use only provided candidates."""
+            Candidates:
+            {_hits_block(state)}
+            Return JSON: {{"trends": [{{"name": str, "description": str}}]}}
+            Use only provided candidates."""
     return {"trend_analysis": _llm_json("food_trend_analyst", user)}
 
 
 def node_styles(state: RecommendState) -> dict[str, Any]:
     user = f"""Profile: {json.dumps(state.get('user_profile', {}))}
-Candidates:
-{_hits_block(state)}
-Return JSON: {{"cuisine_types": [], "style_matches": [], "recommendations": []}}"""
+            Candidates:
+            {_hits_block(state)}
+            Return JSON: {{"cuisine_types": [], "style_matches": [], "recommendations": []}}"""
     return {"style_analysis": _llm_json("food_style_expert", user)}
 
 
 def node_nutrition(state: RecommendState) -> dict[str, Any]:
     user = f"""Profile: {json.dumps(state.get('user_profile', {}))}
-Candidates:
-{_hits_block(state)}
-Return JSON: {{"compliant_items": [], "flagged_items": [], "nutritional_highlights": []}}"""
+            Candidates:
+            {_hits_block(state)}
+            Return JSON: {{"compliant_items": [], "flagged_items": [], "nutritional_highlights": []}}"""
     return {"nutrition_analysis": _llm_json("nutrition_expert", user)}
 
 
 def node_synthesize(state: RecommendState) -> dict[str, Any]:
     user = f"""Profile: {json.dumps(state.get('user_profile', {}))}
-Candidates (use only these ids):
-{_hits_block(state)}
-Trends: {json.dumps(state.get('trend_analysis', {}))}
-Styles: {json.dumps(state.get('style_analysis', {}))}
-Nutrition: {json.dumps(state.get('nutrition_analysis', {}))}
+            Candidates (use only these ids):
+            {_hits_block(state)}
+            Trends: {json.dumps(state.get('trend_analysis', {}))}
+            Styles: {json.dumps(state.get('style_analysis', {}))}
+            Nutrition: {json.dumps(state.get('nutrition_analysis', {}))}
 
-Return JSON matching RecommendationResult:
-restaurants: [{{"id": str, "name": str, "kind": "restaurant", "reasoning": str}}]
-recipes: [{{"id": str, "name": str, "kind": "recipe", "reasoning": str}}]
-Top 5 each. ids must come from candidates."""
+            Return JSON matching RecommendationResult:
+            restaurants: [{{"id": str, "name": str, "kind": "restaurant", "reasoning": str}}]
+            recipes: [{{"id": str, "name": str, "kind": "recipe", "reasoning": str}}]
+            Top 5 each. ids must come from candidates."""
     data = _llm_json("recommendation_expert", user)
     result = RecommendationResult.model_validate(data)
     return {"final_recommendations": result.model_dump()}

@@ -11,12 +11,20 @@ from connoisseur.llm import get_llm
 SERVER_SCRIPT = str(Path(__file__).resolve().parent / "server.py")
 
 SYSTEM_PROMPT = """You are a restaurant assistant for California dining.
-Use tools for facts. Do not invent restaurant data.
-Available tools cover lookup, vibe search, reviews, recipes, and semantic search."""
+        Use tools for facts. Do not invent restaurant data.
+        Available tools cover lookup, vibe search, reviews, recipes, and semantic search."""
 
 
 class MCPAskClient:
     async def ask(self, user_message: str, history: list[dict[str, str]]) -> str:
+        """
+        Answers one turn via the MCP server tools and a tool-calling LLM
+
+        - starts the stdio MCP server
+        - maps its tools to the LLM
+        - replays history 
+        - keeps looping with tool calls until the model returns plain text
+        """
         transport = PythonStdioTransport(script_path=SERVER_SCRIPT)
         async with Client(transport) as client:
             mcp_tools = await client.list_tools()

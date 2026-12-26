@@ -2,10 +2,9 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field, ValidationError
 
-from connoisseur.config import RESTAURANT_ITEM_ID_BASE
 from connoisseur.llm import get_llm
 from connoisseur.parsing.prompts import build_extraction_prompt, build_repair_prompt
-from connoisseur.pipelines.normalize import restaurant_from_structured
+from connoisseur.utils import restaurant_from_structured
 from connoisseur.schemas.entities import Restaurant
 
 
@@ -54,6 +53,3 @@ def extract_restaurant_from_paragraph(
     restaurant.source_paragraph = paragraph
     return restaurant
 
-
-def item_id_for_seq(seq: int) -> int:
-    return RESTAURANT_ITEM_ID_BASE + seq
