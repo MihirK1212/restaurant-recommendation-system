@@ -1,0 +1,7 @@
+Course Assignments/
+random-documentation/
+.env
+.venv/
+__pycache__/
+*.py[cod]
+storage/

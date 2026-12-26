@@ -1,0 +1,8 @@
+[console_scripts]
+connoisseur-add = connoisseur.pipelines.add_entity:main
+connoisseur-caption = connoisseur.pipelines.caption:main
+connoisseur-import = connoisseur.pipelines.import_data:main
+connoisseur-mcp = connoisseur.mcp.server:main
+connoisseur-parse = connoisseur.pipelines.parse:main
+connoisseur-reindex = connoisseur.pipelines.reindex:main
+connoisseur-serve = connoisseur.app.gradio_app:main

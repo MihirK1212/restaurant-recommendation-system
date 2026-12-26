@@ -1,0 +1,119 @@
+Metadata-Version: 2.4
+Name: connoisseur
+Version: 0.1.0
+Summary: Multimodal restaurant and recipe recommendation application
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic>=2.0
+Requires-Dist: python-dotenv>=1.0
+Requires-Dist: langchain-core>=0.3
+Requires-Dist: langchain-openai>=0.3
+Requires-Dist: langgraph>=0.2
+Requires-Dist: langchain-chroma>=0.2
+Requires-Dist: langchain-community>=0.3
+Requires-Dist: sentence-transformers>=2.7
+Requires-Dist: transformers>=4.40
+Requires-Dist: torch
+Requires-Dist: pillow
+Requires-Dist: numpy
+Requires-Dist: chromadb
+Requires-Dist: gradio>=4.0
+Requires-Dist: fastmcp>=2.0
+Requires-Dist: mcp>=1.0
+Requires-Dist: tenacity>=8.0
+Requires-Dist: httpx>=0.27
+Provides-Extra: anthropic
+Requires-Dist: langchain-anthropic>=0.3; extra == "anthropic"
+Provides-Extra: watsonx
+Requires-Dist: langchain-ibm>=0.3; extra == "watsonx"
+Requires-Dist: ibm-watsonx-ai>=1.0; extra == "watsonx"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.24; extra == "dev"
+
+# Connoisseur
+
+Multimodal restaurant and recipe recommendation application with LangGraph recommendations, multimodal RAG, and MCP-backed Ask chat.
+
+`Course Assignments/` is reference material only. **Application code never reads that folder.**
+
+## Setup
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e ".[dev]"
+copy .env.example .env
+```
+
+Set `OPENAI_API_KEY` in `.env` (default provider: OpenAI).
+
+Optional extras: `pip install -e ".[anthropic]"` or `pip install -e ".[watsonx]"`.
+
+## Data (`data/raw/`)
+
+Place source files yourself (no automatic download). Only original inputs belong here:
+
+| File | Purpose |
+|------|---------|
+| `California-Culinary-Map.txt` | Unstructured restaurant paragraphs |
+| `Recipes.json` | Recipe catalog (`id`, `name`, `cuisine`, …) |
+| `user-reviews.json` | Reviews (`reviewId`, `itemId`, `text`, …) |
+| `recipe_images/recipe{id}.png` | One image per recipe id |
+
+Public dataset URLs are listed in course notebooks if you need sources.
+
+Parsed paragraphs, structured restaurants, and captions are never stored in `data/raw/`. They are written only to `data/processed/`.
+
+## Pipelines
+
+```bash
+connoisseur-import   # recipes, reviews, and images from data/raw/ into processed JSON
+connoisseur-parse    # LLM-parse restaurants from raw California-Culinary-Map.txt
+connoisseur-caption  # caption only recipes without image_description
+connoisseur-reindex  # rebuild Chroma from all processed JSON
+```
+
+Processed records are stored in `data/processed/restaurants.json`,
+`recipes.json`, and `reviews.json`. Import, parsing, and
+captioning skip entities whose IDs or generated fields already exist.
+
+Add one new entity to processed JSON and the index:
+
+```bash
+connoisseur-add restaurant --id 1000200 --file new-restaurant.txt
+connoisseur-add recipe --file new-recipe.json
+connoisseur-add review --file new-review.json
+```
+
+Existing IDs cannot be replaced. Run `connoisseur-reindex` whenever a clean
+full index is preferable.
+
+## Run UI
+
+```bash
+connoisseur-serve
+```
+
+- **Recommend** — LangGraph workflow with real RAG retrieval
+- **Ask** — MCP tools + OpenAI tool calling (stdio MCP server)
+
+MCP server alone: `python -m connoisseur.mcp.server`
+
+## Layout
+
+```
+src/connoisseur/
+  config.py      paths and env
+  llm/           provider-agnostic LLM access
+  stores/        processed JSON access
+  rag/           embeddings, Chroma, retrieval
+  agents/        LangGraph recommendation
+  services/      shared lookup/search
+  mcp/           server + Ask client
+  pipelines/     import, parse, caption, reindex
+  app/           Gradio UI
+data/raw/         your inputs (gitignored contents)
+data/processed/   canonical JSON datasets
+storage/          Chroma index (gitignored)
+```

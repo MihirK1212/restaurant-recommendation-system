@@ -1,0 +1,102 @@
+[
+  {
+    "review_id": 900000001,
+    "item_id": 1000001,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "A bit pricey, but that greenhouse vibe is so cozy",
+    "text": "The Gilded Artichoke is definitely an upscale splurge. The lavender-rubbed chicken is unique, almost giving me tea-smoked vibes. It's a gorgeous, plant-filled escape from the city, though your wallet will feel it.",
+    "rating": 4.5,
+    "date": "2025-11-15",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000002,
+    "item_id": 1000002,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Fresh, cheap, and salty—perfect casual lunch",
+    "text": "Mar de Cortez is the kind of value I live for. The beer-battered snapper is light and crispy, and the octopus ceviche is massive for the price. Love the sun-drenched patio; it's very chill for a beach spot.",
+    "rating": 4.2,
+    "date": "2025-12-05",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000003,
+    "item_id": 1000003,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Moody and masculine, but definitely a 'special occasion' bill",
+    "text": "Iron & Embers is a total mood. The smell of white oak is incredibly comforting, though it's more industrial-cool than 'cozy.' The dry-aged ribeye is phenomenal, but at these prices, I'm saving it for a birthday.",
+    "rating": 4.8,
+    "date": "2026-01-08",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000004,
+    "item_id": 1000004,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "The ultimate zen escape for sushi lovers",
+    "text": "Sakura Garden is exactly my speed. It’s quiet, intimate, and the Kaiseki-lite menu feels like a steal for the quality of the bluefin tuna belly. It’s the most peaceful meal I’ve had in Little Tokyo.",
+    "rating": 4.9,
+    "date": "2025-10-20",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000005,
+    "item_id": 1000005,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Great theater, but a bit loud for my taste",
+    "text": "If you want a 'scene,' Pasta & Prose is it. The Cacio e Pepe in the cheese wheel is a fun show, but it’s more of a party than a cozy dinner. A bit loud and flashy, but the food hits the mark.",
+    "rating": 4.3,
+    "date": "2026-01-14",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000006,
+    "item_id": 1000006,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Family vibes and amazing wagyu hummus",
+    "text": "The Golden Hummus feels like eating at a friend's house—if that friend was a master chef. The spiced wagyu topping on the hummus is a brilliant touch. Great portions for the price and super warm service.",
+    "rating": 4.6,
+    "date": "2025-09-30",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000007,
+    "item_id": 1000007,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Romantic brick-walled hideaway",
+    "text": "Velvet & Vine is the definition of a cozy wine bar. The duck confit sliders are small but rich—perfect for sharing over a glass of wine. A solid value for a date night in a historic setting.",
+    "rating": 4.1,
+    "date": "2026-01-01",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000008,
+    "item_id": 1000008,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Cyberpunk vibes and my favorite Sichuan spice",
+    "text": "Neon Noodle Bar is my absolute go-to. It's fast, affordable, and the cyberpunk neon vibe is just cool. Those numbing Dan Dan noodles are the best value-for-flavor in the SGV. 10/10 fusion energy.",
+    "rating": 4.4,
+    "date": "2025-11-22",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000009,
+    "item_id": 1000009,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Standard hipster brunch, lovely patio",
+    "text": "The Morning Echo is a solid choice for a lazy Sunday. The ricotta pancakes are light and airy. It's a bit of a wait, but sitting under the umbrellas is very relaxing. Good neighborhood spot.",
+    "rating": 4.0,
+    "date": "2026-01-25",
+    "image_captions": []
+  },
+  {
+    "review_id": 900000010,
+    "item_id": 1000010,
+    "user_id": "USER_FUSION_FINDER_99",
+    "title": "Incredible soul fusion—get the chicken!",
+    "text": "Sapphire Soul is a masterpiece of fusion. The hot-honey fried chicken and waffles bring that perfect sweet-spicy kick I crave. The room is so vibrant and welcoming. Truly worth every penny.",
+    "rating": 4.7,
+    "date": "2025-12-18",
+    "image_captions": []
+  }
+]
